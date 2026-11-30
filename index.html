@@ -13,6 +13,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="/firebase-config.js"></script>
   
   <script>
     tailwind.config = {
@@ -1178,14 +1179,14 @@
       confirmCallbackFn = null;
     }
 
-    /* 2. FIREBASE INTEGRATION ENGINE (PROJECT: j-co-79081) */
-    const firebaseConfig = {
-      apiKey: "AIzaSyDgor0V7QtUild402GtRLfieVbs5fH6Bl8",
-      authDomain: "j-co-79081.firebaseapp.com",
-      projectId: "j-co-79081",
-      storageBucket: "j-co-79081.firebasestorage.app",
-      messagingSenderId: "201219768759",
-      appId: "1:201219768759:web:96c043659adbb3ae1be832"
+    /* 2. FIREBASE INTEGRATION ENGINE */
+    const firebaseConfig = (typeof window !== 'undefined' && window.__FIREBASE_CONFIG__) || {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
     };
 
     let fbApp = null;
@@ -1194,7 +1195,8 @@
     let isFirebaseActive = false;
 
     function initFirebaseIntegration() {
-      if (typeof firebase !== 'undefined') {
+      const hasFirebaseConfig = Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId);
+      if (hasFirebaseConfig && typeof firebase !== 'undefined') {
         try {
           if (!firebase.apps.length) {
             fbApp = firebase.initializeApp(firebaseConfig);
@@ -1223,7 +1225,7 @@
       if (connected) {
         if (headerBadge) headerBadge.classList.remove('hidden');
         if (adminBadge) {
-          adminBadge.innerText = '🟢 Cloud Sync (j-co-79081)';
+          adminBadge.innerText = `🟢 Cloud Sync (${firebaseConfig.projectId})`;
           adminBadge.className = 'text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800';
         }
       } else {
