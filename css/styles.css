@@ -80,10 +80,10 @@
   pointer-events: none;
 }
 
-/* ================= MODULE ICON-WIDTH LABEL CONSTRAINT (MATCHES 64px / 72px ICON) ================= */
+/* ================= MODULE ICON-WIDTH LABEL CONSTRAINT (MATCHES COMPACT 48px / 52px ICON) ================= */
 .app-icon-bound-label {
-  width: 64px;
-  max-width: 64px;
+  width: 56px;
+  max-width: 56px;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -91,12 +91,12 @@
   -webkit-box-orient: vertical;
   word-break: break-word;
   overflow-wrap: anywhere;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 @media (min-width: 640px) {
   .app-icon-bound-label {
-    width: 72px;
-    max-width: 72px;
+    width: 60px;
+    max-width: 60px;
   }
 }
 
@@ -177,20 +177,28 @@
   will-change: scroll-position;
 }
 
-/* Fixed 3-Column Group Module Grid: Justified Left-to-Right inside Group Container */
+/* Zoom-Responsive Launchpad Modal Box (uses px cap so zooming out shrinks cards instead of stretching vw gaps) */
+.launchpad-modal-box {
+  width: 100%;
+  max-width: 1240px;
+  height: min(92vh, 840px);
+  max-height: 840px;
+}
+
+/* Fixed 3-Column Group Module Grid: Compact & Justified Left-to-Right inside 4-Col Group Container */
 .launchpad-group-3col-grid {
   display: grid;
-  grid-template-columns: repeat(3, 4rem);
+  grid-template-columns: repeat(3, 56px);
   justify-content: space-between;
   justify-items: center;
-  row-gap: 0.625rem;
+  row-gap: 0.5rem;
   width: 100%;
-  padding: 0.25rem 0.625rem 0.375rem 0.625rem;
+  padding: 0.2rem 0.45rem 0.3rem 0.45rem;
 }
 
 @media (min-width: 640px) {
   .launchpad-group-3col-grid {
-    grid-template-columns: repeat(3, 72px);
-    padding: 0.25rem 0.875rem 0.375rem 0.875rem;
+    grid-template-columns: repeat(3, 60px);
+    padding: 0.2rem 0.55rem 0.3rem 0.55rem;
   }
 }

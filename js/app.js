@@ -923,30 +923,30 @@ function renderHomePinnedModules() {
 
   pinnedMods.forEach(mod => {
     const card = document.createElement('div');
-    // Card border box width is identical to icon width (w-16 sm:w-[72px], p-0)
-    card.className = 'home-pinned-card group relative p-0 m-0 rounded-2xl bg-transparent border-0 cursor-pointer flex flex-col items-center justify-start text-center transition duration-150 w-16 sm:w-[72px]';
+    // Compact card border box width (w-14 sm:w-[60px], p-0)
+    card.className = 'home-pinned-card group relative p-0 m-0 rounded-2xl bg-transparent border-0 cursor-pointer flex flex-col items-center justify-start text-center transition duration-150 w-14 sm:w-[60px]';
     card.title = mod.title || '';
     card.onclick = () => launchModuleFromCard(mod);
 
     const iconBoxClass = getModuleIconContainerClass(
       mod,
-      'w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square',
-      'rounded-2xl',
+      'w-12 h-12 sm:w-[52px] sm:h-[52px] aspect-square',
+      'rounded-xl sm:rounded-2xl',
       'shadow-sm group-hover:scale-105 group-hover:shadow-md transition-transform'
     );
 
     card.innerHTML = `
-      <div class="relative mb-1 flex items-center justify-center w-16 h-16 sm:w-[72px] sm:h-[72px]">
+      <div class="relative mb-1 flex items-center justify-center w-12 h-12 sm:w-[52px] sm:h-[52px]">
         <div class="${iconBoxClass}">
-          ${renderIconHtml(mod, 'w-7 h-7 sm:w-8 sm:h-8')}
+          ${renderIconHtml(mod, 'w-5 h-5 sm:w-6 sm:h-6')}
         </div>
         <button type="button" onclick="togglePinModule('${escapeHtml(mod.id)}', event)"
                 title="Lepas Pin dari Favorit"
-                class="pin-toggle-btn absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-100 hover:bg-rose-100 border border-amber-300 hover:border-rose-300 text-amber-600 hover:text-rose-600 flex items-center justify-center opacity-90 group-hover:opacity-100 shadow-2xs z-10">
+                class="pin-toggle-btn absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-100 hover:bg-rose-100 border border-amber-300 hover:border-rose-300 text-amber-600 hover:text-rose-600 flex items-center justify-center opacity-90 group-hover:opacity-100 shadow-2xs z-10">
           <i data-lucide="star" class="w-2.5 h-2.5 fill-current"></i>
         </button>
       </div>
-      <span class="app-icon-bound-label font-semibold text-[10px] sm:text-[10.5px] text-slate-800 group-hover:text-sky-600 transition text-center">${escapeHtml(mod.title)}</span>
+      <span class="app-icon-bound-label font-semibold text-[9.5px] sm:text-[10px] text-slate-800 group-hover:text-sky-600 transition text-center">${escapeHtml(mod.title)}</span>
     `;
     grid.appendChild(card);
   });
@@ -2154,9 +2154,9 @@ function filterLaunchpadModules(query) {
       });
 
       const tagKeys = Object.keys(tagsMap);
-      // Fixed 3 horizontal columns for groups (if < 3 groups, they occupy the left columns)
-      const numGroupCols = 3;
-      const masonryGridClass = 'grid grid-cols-1 md:grid-cols-3 gap-3 items-start w-full';
+      // Fixed 4 horizontal columns for groups (if < 4 groups, they occupy the left columns)
+      const numGroupCols = 4;
+      const masonryGridClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-start w-full';
 
       const masonryWrapper = document.createElement('div');
       masonryWrapper.className = masonryGridClass;
@@ -2165,7 +2165,7 @@ function filterLaunchpadModules(query) {
       const colRowWeights = [];
       for (let c = 0; c < numGroupCols; c++) {
         const colDiv = document.createElement('div');
-        colDiv.className = 'flex flex-col gap-3 w-full min-w-0';
+        colDiv.className = 'flex flex-col gap-2.5 w-full min-w-0';
         masonryWrapper.appendChild(colDiv);
         colElements.push(colDiv);
         colRowWeights.push(0);
@@ -2338,8 +2338,8 @@ function renderLaunchpad() {
 function createLaunchpadCard(mod, isInPinnedContainer = false) {
   const pinned = isModulePinned(mod.id);
   const card = document.createElement('div');
-  // Transparent borderless hitbox: card box size matches icon size (w-16 sm:w-[72px], p-0)
-  card.className = 'module-card group relative p-0 m-0 rounded-2xl bg-transparent border-0 transition duration-150 cursor-pointer flex flex-col items-center justify-start text-center select-none w-16 sm:w-[72px]';
+  // Compact transparent borderless hitbox (w-14 sm:w-[60px], p-0)
+  card.className = 'module-card group relative p-0 m-0 rounded-2xl bg-transparent border-0 transition duration-150 cursor-pointer flex flex-col items-center justify-start text-center select-none w-14 sm:w-[60px]';
   card.title = mod.title || '';
 
   card.onclick = () => {
@@ -2349,8 +2349,8 @@ function createLaunchpadCard(mod, isInPinnedContainer = false) {
 
   const iconBoxClass = getModuleIconContainerClass(
     mod,
-    'w-16 h-16 sm:w-[72px] sm:h-[72px] aspect-square',
-    'rounded-2xl',
+    'w-12 h-12 sm:w-[52px] sm:h-[52px] aspect-square',
+    'rounded-xl sm:rounded-2xl',
     'shadow-sm group-hover:scale-105 group-hover:shadow-md transition-transform'
   );
 
@@ -2359,17 +2359,17 @@ function createLaunchpadCard(mod, isInPinnedContainer = false) {
     : 'bg-white/95 border-slate-200 text-slate-400 hover:text-amber-500 hover:border-amber-300 opacity-0 group-hover:opacity-100';
 
   card.innerHTML = `
-    <div class="relative mb-1 flex items-center justify-center w-16 h-16 sm:w-[72px] sm:h-[72px]">
+    <div class="relative mb-1 flex items-center justify-center w-12 h-12 sm:w-[52px] sm:h-[52px]">
       <div class="${iconBoxClass}">
-        ${renderIconHtml(mod, 'w-7 h-7 sm:w-8 sm:h-8')}
+        ${renderIconHtml(mod, 'w-5 h-5 sm:w-6 sm:h-6')}
       </div>
       <button type="button" onclick="togglePinModule('${escapeHtml(mod.id)}', event)"
               title="${pinned ? 'Hapus dari Favorit (Pinned)' : 'Sematkan ke Favorit (Pinned)'}"
-              class="pin-toggle-btn absolute -top-1 -right-1 w-5 h-5 rounded-full border ${pinBtnClasses} flex items-center justify-center shadow-2xs z-10">
+              class="pin-toggle-btn absolute -top-1 -right-1 w-4 h-4 rounded-full border ${pinBtnClasses} flex items-center justify-center shadow-2xs z-10">
         <i data-lucide="star" class="w-2.5 h-2.5 ${pinned ? 'fill-amber-400 text-amber-500' : ''}"></i>
       </button>
     </div>
-    <span class="app-icon-bound-label font-semibold text-[10px] sm:text-[10.5px] text-slate-800 group-hover:text-sky-600 transition text-center">${escapeHtml(mod.title)}</span>
+    <span class="app-icon-bound-label font-semibold text-[9.5px] sm:text-[10px] text-slate-800 group-hover:text-sky-600 transition text-center">${escapeHtml(mod.title)}</span>
   `;
   return card;
 }
