@@ -71,13 +71,23 @@ function closeSystemConfirm(isConfirmed) {
 }
 
 /* 2. FIREBASE INTEGRATION ENGINE */
-const firebaseConfig = (typeof window !== 'undefined' && window.__FIREBASE_CONFIG__) || {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDgor0V7QtUild402GtRLfieVbs5fH6Bl8",
+  authDomain: "j-co-79081.firebaseapp.com",
+  projectId: "j-co-79081",
+  storageBucket: "j-co-79081.firebasestorage.app",
+  messagingSenderId: "201219768759",
+  appId: "1:201219768759:web:96c043659adbb3ae1be832"
+};
+
+const runtimeFirebaseOverrides = (typeof window !== 'undefined' && window.__FIREBASE_CONFIG__) || {};
+const firebaseConfig = {
+  apiKey: runtimeFirebaseOverrides.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey,
+  authDomain: runtimeFirebaseOverrides.authDomain || DEFAULT_FIREBASE_CONFIG.authDomain,
+  projectId: runtimeFirebaseOverrides.projectId || DEFAULT_FIREBASE_CONFIG.projectId,
+  storageBucket: runtimeFirebaseOverrides.storageBucket || DEFAULT_FIREBASE_CONFIG.storageBucket,
+  messagingSenderId: runtimeFirebaseOverrides.messagingSenderId || DEFAULT_FIREBASE_CONFIG.messagingSenderId,
+  appId: runtimeFirebaseOverrides.appId || DEFAULT_FIREBASE_CONFIG.appId
 };
 
 let fbApp = null;
